@@ -24,7 +24,7 @@ p { margin: 6px 0; }
 
 main { flex: 1; display: grid; gap: 16px; grid-template-columns: 1fr; align-content: start; }
 .panel { background: var(--panel); border: 1px solid var(--line); padding: 16px; min-width: 0; }
-.now { font-size: 3rem; font-weight: 700; line-height: 1.1; text-shadow: 0 0 14px rgba(51, 255, 102, .7); }
+#now { font-size: 3rem; font-weight: 700; line-height: 1.1; text-shadow: 0 0 14px rgba(51, 255, 102, .7); }
 
 label { display: block; margin: 12px 0 4px; }
 input, select {
