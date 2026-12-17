@@ -3,7 +3,7 @@
 // 1. SETTINGS - paste your own values from Supabase (Project Settings > API Keys).
 // Use ONLY the public publishable (anon) key. Never paste a secret or service_role key.
 const SUPABASE_URL = "https://gktcrgfarshtxcpnvlyt.supabase.co";
-const SUPABASE_KEY = "PASTE_PUBLISHABLE_KEY_HERE";
+const SUPABASE_KEY = "sb_publishable_Y-IQH-RdvETC6P72pSxKUw_0if13cN-";
 
 const $ = (id) => document.getElementById(id);
 const configured = SUPABASE_URL.startsWith("https://") && SUPABASE_KEY.length > 20;
