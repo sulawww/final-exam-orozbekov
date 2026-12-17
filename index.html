@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kezek - Bank Branch Online Queue</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3Ctext x='3' y='13' font-size='14' fill='%2333ff66'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>&gt; Kezek<span class="cursor">_</span></h1>
+    <p class="dim">Online queue for the bank branch. Take a ticket and see how long you wait.</p>
+  </header>
+
+  <div id="banner" class="banner" role="alert" hidden>Long queue: more than 10 people are waiting.</div>
+
+  <main>
+    <section class="panel" aria-labelledby="h-now">
+      <h2 id="h-now">Now serving</h2>
+      <div id="now" class="now">-</div>
+      <p id="who" class="dim"></p>
+      <p id="stats" class="dim"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="h-take">
+      <h2 id="h-take">Take a ticket</h2>
+      <form id="form" novalidate>
+        <label for="name">Your name</label>
+        <input id="name" type="text" maxlength="40" autocomplete="name">
+        <label for="service">Service</label>
+        <select id="service"></select>
+        <button id="take" class="btn" type="submit">Take ticket</button>
+      </form>
+      <p id="msg" class="msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel wide" aria-labelledby="h-wait">
+      <h2 id="h-wait">Waiting list</h2>
+      <p id="state" class="state" role="status"></p>
+      <ol id="list" class="list"></ol>
+    </section>
+  </main>
+
+  <footer>Kezek, bank branch queue. Final Exam Part 2. Built by Sultan Orozbekov, 2026.</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
