@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kezek - rule tests</title>
+  <style>
+    body { background: #000; color: #33ff66; font-family: "Courier New", monospace; padding: 16px; }
+    .fail { color: #ff4d4d; }
+  </style>
+</head>
+<body>
+  <h1>&gt; Kezek rule tests</h1>
+  <p>Open this page to check the rules in logic.js. Every line must say PASS.</p>
+  <pre id="out"></pre>
+
+  <script src="logic.js"></script>
+  <script>
+    const out = document.getElementById("out");
+    let fails = 0;
+
+    function check(title, got, want) {
+      const ok = JSON.stringify(got) === JSON.stringify(want);
+      if (!ok) fails++;
+      const line = document.createElement("div");
+      line.className = ok ? "" : "fail";
+      line.textContent = (ok ? "PASS  " : "FAIL  ") + title + (ok ? "" : "  (got " + JSON.stringify(got) + ", want " + JSON.stringify(want) + ")");
+      out.append(line);
+    }
+
+    // make tickets No. 1, 2, 3... with the given statuses
+    function queue(statuses) {
+      return statuses.map((status, i) => ({ number: i + 1, status: status }));
+    }
+
+    // Numbers
+    check("first ticket is No. 1", nextTicketNumber([]), 1);
+    check("number is never reused", nextTicketNumber(queue(["Served", "Cancelled", "Waiting"])), 4);
+
+    // Wait time (task example: the 4th person waits 30 min)
+    const four = queue(["Waiting", "Waiting", "Waiting", "Waiting"]);
+    check("4th person waits 30 min", waitMinutes(peopleBefore(four[3], four)), 30);
+    check("1st person waits 0 min", waitMinutes(peopleBefore(four[0], four)), 0);
+    const mixed = queue(["Served", "Cancelled", "Waiting", "Waiting", "Waiting"]);
+    check("Served and Cancelled are not counted", waitMinutes(peopleBefore(mixed[4], mixed)), 20);
+
+    // Cancel (special rule): people behind wait 10 min less
+    const afterCancel = queue(["Waiting", "Cancelled", "Waiting", "Waiting"]);
+    check("after a cancel the 4th waits 20 min", waitMinutes(peopleBefore(afterCancel[3], afterCancel)), 20);
+
+    // Now serving
+    check("now serving = first Waiting", nowServing(mixed).number, 3);
+    check("empty queue = nobody", nowServing(queue(["Served"])), null);
+
+    // Long queue banner
+    check("10 Waiting = no banner", isLongQueue(queue(Array(10).fill("Waiting"))), false);
+    check("11 Waiting = Long queue", isLongQueue(queue(Array(11).fill("Waiting"))), true);
+
+    // Buttons
+    check("Waiting can be served or cancelled", canChangeStatus({ status: "Waiting" }), true);
+    check("Served cannot change", canChangeStatus({ status: "Served" }), false);
+    check("Cancelled cannot change", canChangeStatus({ status: "Cancelled" }), false);
+
+    // Form
+    check("empty name = error", validateTicket("", SERVICES[0]) !== "", true);
+    check("unknown service = error", validateTicket("Sultan", "Pizza") !== "", true);
+    check("good ticket = ok", validateTicket("Sultan", SERVICES[0]), "");
+
+    const total = document.createElement("p");
+    total.textContent = fails === 0 ? "All tests passed" : fails + " test(s) failed";
+    total.className = fails === 0 ? "" : "fail";
+    out.after(total);
+  </script>
+</body>
+</html>
