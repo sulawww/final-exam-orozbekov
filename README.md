@@ -1,7 +1,7 @@
 # Kezek - online queue for a bank branch
 
-**Live app:** https://YOUR-GITHUB-USERNAME.github.io/final-exam-orozbekov/
-**Repository:** https://github.com/YOUR-GITHUB-USERNAME/final-exam-orozbekov
+**Live app:** https://sulawww.github.io/final-exam-orozbekov/  
+**Repository:** https://github.com/sulawww/final-exam-orozbekov
 
 People wait for hours in bank queues. Kezek gives a place in an online queue and shows how long the wait is.
 
@@ -39,7 +39,7 @@ Supabase table `tickets` (id, name, service, status, number, created_at). Row Le
 
 ## AI log
 1. Prompt: "Build the web app of my project (Kezek, Bank branch, Retro Terminal, Cancel ticket button), connect Supabase, deploy on GitHub."
-2. Prompt: (write your second prompt here)
-3. Prompt: (write your third prompt here)
+2. Prompt: "моему другу нужно сделать тоже самое его имя Sultan Orozbekov. Do everything required in the file sent before."
+3. Prompt: "i want you to do everything for him" (connect my Supabase project, deploy on GitHub Pages, check the live site)
 
-**One mistake of the AI:** (write a real mistake you found while testing, for example a wrong rule, a bug, or a wrong setup step)
+**One mistake of the AI:** the second AI first started to write the whole project again from zero, without checking that my repository already had working code. If we had uploaded its files, it would have replaced my code. We noticed it, stopped it and kept my code: we only added the Supabase URL and key and turned on GitHub Pages.
